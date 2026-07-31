@@ -1,0 +1,33 @@
+# --- Environment / secrets ---
+.env
+.env.local
+*.env.local
+
+# --- Backend (Maven/Spring Boot) ---
+backend/target/
+!backend/.mvn/wrapper/maven-wrapper.jar
+backend/application-local.properties
+
+# --- Frontend (React/Vite) ---
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# --- Docker ---
+db-init/*.sql.bak
+
+# --- Logs ---
+*.log
+npm-debug.log*
+
+# --- IDE ---
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# --- OS ---
+.DS_Store
+Thumbs.db

@@ -1,0 +1,95 @@
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.status {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.statusScheduled {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-hover);
+}
+.statusCompleted {
+  background-color: var(--color-success-light);
+  color: var(--color-success);
+}
+.statusCancelled {
+  background-color: #f1f5f9;
+  color: var(--color-text-muted);
+}
+.statusNoShow {
+  background-color: var(--color-danger-light);
+  color: var(--color-danger);
+}
+
+.meta {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.notes {
+  font-size: 0.85rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+  margin: 0;
+}
+
+.error {
+  color: var(--color-danger);
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.cancelButton {
+  flex: 1;
+  padding: 0.5rem;
+  background: transparent;
+  border: 1px solid var(--color-danger);
+  color: var(--color-danger);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.completeButton {
+  flex: 1;
+  padding: 0.5rem;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.85rem;
+}

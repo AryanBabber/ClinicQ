@@ -1,0 +1,54 @@
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-elevated);
+  transform: translateY(-2px);
+}
+
+.name {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.specialization {
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  margin: 0;
+  font-weight: 500;
+}
+
+.duration {
+  font-size: 0.78rem;
+  color: var(--color-text-faint);
+  margin: 0;
+}
+
+.button {
+  margin-top: var(--space-xs);
+  padding: 0.55rem;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.15s ease;
+}
+
+.button:hover {
+  background-color: var(--color-primary-hover);
+}

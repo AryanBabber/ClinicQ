@@ -1,0 +1,36 @@
+services:
+  db:
+    image: mysql:8
+    container_name: clinicq-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: clinicq
+      MYSQL_ROOT_PASSWORD: ${JDBC_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - clinicq_data:/var/lib/mysql
+      - ./db-init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: clinicq-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      JDBC_DB: jdbc:mysql://db:3306/clinicq
+      JDBC_USER: root
+      JDBC_PASSWORD: ${JDBC_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    ports:
+      - "8080:8080"
+
+volumes:
+  clinicq_data:
