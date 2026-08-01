@@ -30,9 +30,14 @@ function Navbar() {
         )}
 
         {user?.role === "DOCTOR" && (
-          <Link to="/schedule" className={styles.link}>
-            My Schedule
-          </Link>
+          <>
+            <Link to="/schedule" className={styles.link}>
+              My Schedule
+            </Link>
+            <Link to="/schedule/availability" className={styles.link}>
+              Set Availability
+            </Link>
+          </>
         )}
 
         {user?.role === "ADMIN" && (

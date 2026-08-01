@@ -1,6 +1,7 @@
 package com.aryanbabber.clinicq.controller;
 
 import com.aryanbabber.clinicq.dto.*;
+import com.aryanbabber.clinicq.exception.InvalidAppointmentException;
 import com.aryanbabber.clinicq.exception.ResourceNotFoundException;
 import com.aryanbabber.clinicq.model.AvailabilitySlot;
 import com.aryanbabber.clinicq.model.DoctorProfile;
@@ -64,6 +65,22 @@ public class DoctorController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/{id}/working-hours")
+    public ResponseEntity<List<AvailabilitySlotResponse>> getWorkingHours(@PathVariable Long id) {
+        List<AvailabilitySlot> slots = availabilitySlotRepository.findByDoctorId(id);
+
+        List<AvailabilitySlotResponse> response = slots.stream().map(slot -> {
+            AvailabilitySlotResponse dto = new AvailabilitySlotResponse();
+            dto.setId(slot.getId());
+            dto.setDayOfWeek(slot.getDayOfWeek());
+            dto.setStartTime(slot.getStartTime());
+            dto.setEndTime(slot.getEndTime());
+            return dto;
+        }).toList();
+
+        return ResponseEntity.ok(response);
+    }
+
     @PostMapping("/{id}/availability")
     public ResponseEntity<AvailabilitySlotResponse> setAvailability(
             @PathVariable Long id,
@@ -73,13 +90,22 @@ public class DoctorController {
         DoctorProfile doctor = doctorProfileRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Doctor not found"));
 
-        // Only the doctor themselves, or an admin, can set this doctor's availability
         boolean isSelf = doctor.getUser().getId().equals(principal.getUser().getId());
         boolean isAdmin = principal.getUser().getRole().name().equals("ADMIN");
 
         if (!isSelf && !isAdmin) {
             throw new org.springframework.security.access.AccessDeniedException(
                     "You can only set your own availability");
+        }
+
+        boolean alreadyExists = availabilitySlotRepository.findByDoctorId(id).stream()
+                .anyMatch(slot ->
+                        slot.getDayOfWeek() == request.getDayOfWeek() &&
+                                slot.getStartTime().equals(request.getStartTime()) &&
+                                slot.getEndTime().equals(request.getEndTime()));
+
+        if (alreadyExists) {
+            throw new InvalidAppointmentException("This working-hours entry already exists");
         }
 
         AvailabilitySlot slot = new AvailabilitySlot();
@@ -97,6 +123,27 @@ public class DoctorController {
         response.setEndTime(saved.getEndTime());
 
         return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("/{doctorId}/working-hours/{slotId}")
+    public ResponseEntity<Void> deleteWorkingHours(
+            @PathVariable Long doctorId,
+            @PathVariable Long slotId,
+            @AuthenticationPrincipal UserPrincipal principal) {
+
+        DoctorProfile doctor = doctorProfileRepository.findById(doctorId)
+                .orElseThrow(() -> new ResourceNotFoundException("Doctor not found"));
+
+        boolean isSelf = doctor.getUser().getId().equals(principal.getUser().getId());
+        boolean isAdmin = principal.getUser().getRole().name().equals("ADMIN");
+
+        if (!isSelf && !isAdmin) {
+            throw new org.springframework.security.access.AccessDeniedException(
+                    "You can only manage your own availability");
+        }
+
+        availabilitySlotRepository.deleteById(slotId);
+        return ResponseEntity.noContent().build();
     }
 
     private DoctorResponse toDoctorResponse(DoctorProfile doctor) {

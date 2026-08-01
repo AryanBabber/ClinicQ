@@ -10,6 +10,7 @@ import DoctorBookingPage from "./pages/DoctorBookingPage/DoctorBookingPage";
 import MyAppointmentsPage from "./pages/MyAppointmentsPage/MyAppointmentsPage";
 import DoctorSchedulePage from "./pages/DoctorSchedulePage/DoctorSchedulePage";
 import AdminCreateStaffPage from "./pages/AdminCreateStaffPage/AdminCreateStaffPage";
+import DoctorAvailabilityPage from "./pages/DoctorAvailabilityPage/DoctorAvailabilityPage";
 
 function App() {
   return (
@@ -61,6 +62,15 @@ function App() {
             element={
               <ProtectedRoute allowedRoles={["ADMIN"]}>
                 <AdminCreateStaffPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/schedule/availability"
+            element={
+              <ProtectedRoute allowedRoles={["DOCTOR"]}>
+                <DoctorAvailabilityPage />
               </ProtectedRoute>
             }
           />

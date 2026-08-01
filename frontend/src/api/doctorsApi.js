@@ -21,3 +21,11 @@ export function setAvailability(id, { dayOfWeek, startTime, endTime }) {
     endTime,
   });
 }
+
+export function getWorkingHours(id) {
+  return axiosInstance.get(`/doctors/${id}/working-hours`);
+}
+
+export function deleteWorkingHours(doctorId, slotId) {
+  return axiosInstance.delete(`/doctors/${doctorId}/working-hours/${slotId}`);
+}
